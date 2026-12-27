@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://vofcheg.github.io/epokhi-nasledie-site/sitemap.xml
