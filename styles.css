@@ -207,6 +207,10 @@ button { font: inherit; }
 .download-panel { display: grid; grid-template-columns: 1.15fr .85fr; gap: 52px; align-items: center; padding: 46px; border: 1px solid var(--line); background: radial-gradient(ellipse at 0% 0%, rgba(78, 61, 37, .35), transparent 55%), linear-gradient(150deg, #171d27, #0e1219); border-radius: 4px; box-shadow: 0 30px 80px rgba(0,0,0,.3); }
 .download-copy .section-lead { margin-bottom: 24px; }
 .download-copy .section-lead strong { color: var(--gold-light); }
+.update-note { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 24px; padding: 14px 16px; border-left: 2px solid var(--gold); background: rgba(214, 170, 97, .07); }
+.update-tag { flex: 0 0 auto; padding-top: 2px; font-size: 11px; line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); white-space: nowrap; }
+.update-note p { margin: 0; font-size: 14px; line-height: 1.55; color: #c8c0b3; }
+.update-note strong { color: var(--gold-light); }
 .download-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .download-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 24px 0 0; font-size: 13px; color: #a9a59d; }
 .download-meta li { display: flex; align-items: center; gap: 8px; }
@@ -284,7 +288,8 @@ button { font: inherit; }
   .shot-wide { grid-column: span 2; }
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
   .footer-brand { grid-column: 1 / -1; }
-  .download-panel { padding: 28px 22px; }
+.download-panel { padding: 28px 22px; }
+.update-note { flex-direction: column; gap: 6px; }
   .lightbox { padding: 18px; }
   .lightbox-arrow { width: 34px; height: 46px; font-size: 32px; }
   .lightbox-prev { left: 6px; }
