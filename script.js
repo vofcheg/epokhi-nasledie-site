@@ -1,11 +1,33 @@
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('js');
+
   var header = document.querySelector('.site-header');
+  var scrollProgress = document.getElementById('scroll-progress');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
   function onScroll() {
     if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+    if (scrollProgress) {
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgress.style.transform = 'scaleX(' + ratio + ')';
+    }
+    if (navLinks.length) {
+      var marker = window.scrollY + window.innerHeight * 0.35;
+      var active = '';
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        var section = id && document.getElementById(id);
+        if (section && section.offsetTop <= marker) active = id;
+      });
+      navLinks.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + active);
+      });
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   var toggle = document.getElementById('nav-toggle');
@@ -113,4 +135,20 @@
   document.querySelectorAll('[data-social]').forEach(function (a) {
     if (!a.getAttribute('href') || a.getAttribute('href') === '#') a.style.display = 'none';
   });
+
+  var revealNodes = document.querySelectorAll('.section-head, .feature, .era, .race-card, .act-list li, .shot, .updates-head, .release-item, .download-copy, .download-card');
+  if ('IntersectionObserver' in window && revealNodes.length) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    Array.prototype.forEach.call(revealNodes, function (node, index) {
+      node.classList.add('reveal');
+      node.style.setProperty('--reveal-delay', ((index % 4) * 55) + 'ms');
+      revealObserver.observe(node);
+    });
+  }
 })();
